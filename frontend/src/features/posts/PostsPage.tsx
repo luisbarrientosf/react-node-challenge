@@ -32,7 +32,7 @@ export function PostsPage() {
         </div>
         <PostList />
         {loaded && (
-          <p className="border-t border-stone-200 bg-stone-50/70 px-4 py-2.5 text-xs text-stone-500 tabular-nums sm:px-6">
+          <p className="border-t border-stone-200 bg-stone-50/70 px-4 py-2.5 text-right text-xs text-stone-500 tabular-nums sm:px-6">
             {shown === total
               ? `${total} ${total === 1 ? 'post' : 'posts'}`
               : `${shown} de ${total} posts`}
