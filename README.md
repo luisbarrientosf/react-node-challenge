@@ -85,8 +85,7 @@ frontend/
     api/client.ts           # fetch wrapper (VITE_API_URL, defaults to /api)
     app/store.ts            # Redux store
     app/hooks.ts            # typed useAppDispatch / useAppSelector
-    features/health/        # example slice + component
+    components/             # header (health badges), footer, connection error
+    features/health/        # health check slice (backend and database status)
     features/posts/         # posts slice, filter, list and form
 ```
-
-New features go in `backend/src/<feature>/` (module, controller, service) and `frontend/src/features/<feature>/` (slice + components).
