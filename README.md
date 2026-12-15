@@ -28,10 +28,21 @@ This starts PostgreSQL on `localhost:5432` with user `postgres`, password `postg
 cd backend
 cp .env.example .env     # Windows PowerShell: Copy-Item .env.example .env
 npm install              # also runs `prisma generate`
+npx prisma migrate dev   # creates the tables (posts)
 npm run start:dev
 ```
 
 Check it at http://localhost:3000/api/health, which answers `{"status":"ok","database":"up"}` when the database is reachable.
+
+#### Posts API
+
+| Method | Route | Returns |
+| --- | --- | --- |
+| `GET` | `/api/posts` | Every post |
+| `POST` | `/api/posts` | The created post. Body: `{ "name": string, "description": string }` |
+| `DELETE` | `/api/posts/:id` | The deleted post (404 if it does not exist) |
+
+A post looks like `{ "id": 1, "name": "...", "description": "...", "createdAt": "...", "updatedAt": "..." }`. Bodies are validated: both fields are required, `name` up to 100 characters and `description` up to 500.
 
 ### 3. Frontend (http://localhost:5173)
 
@@ -41,7 +52,7 @@ npm install
 npm run dev
 ```
 
-In development Vite proxies `/api/*` to the backend, so no CORS setup is needed. The home page shows the backend and database status, loaded through Redux.
+In development Vite proxies `/api/*` to the backend, so no CORS setup is needed. The home page shows the backend status and the posts view: a name filter (applied locally with Buscar), the posts table with Eliminar, and the form to create a post. The post list is fetched only once per page load.
 
 ## Useful scripts
 
@@ -66,12 +77,14 @@ backend/
     app.module.ts
     prisma/                 # PrismaService (global module)
     health/                 # GET /api/health
+    posts/                  # GET, POST /api/posts, DELETE /api/posts/:id
 frontend/
   src/
     api/client.ts           # fetch wrapper (VITE_API_URL, defaults to /api)
     app/store.ts            # Redux store
     app/hooks.ts            # typed useAppDispatch / useAppSelector
     features/health/        # example slice + component
+    features/posts/         # posts slice, filter, list and form
 ```
 
 New features go in `backend/src/<feature>/` (module, controller, service) and `frontend/src/features/<feature>/` (slice + components).
