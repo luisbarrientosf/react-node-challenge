@@ -89,3 +89,62 @@ frontend/
     features/health/        # health check slice (backend and database status)
     features/posts/         # posts slice, filter, list and form
 ```
+
+## Deployment (online demo)
+
+| Part | Where |
+| --- | --- |
+| Frontend | Vercel (root directory `frontend`) |
+| Backend | Google Cloud Run, built from [`backend/Dockerfile`](backend/Dockerfile) |
+| Database | Supabase PostgreSQL |
+
+### Database URLs (Supabase)
+
+Cloud Run has no IPv6 egress, so use Supabase's **pooler** (Connect > Connection string), not the direct connection:
+
+- **Runtime** (`DATABASE_URL` on Cloud Run): transaction pooler, port `6543`, with `?sslmode=no-verify` (TLS on; node-postgres does not trust Supabase's CA by default).
+- **Migrations**: session pooler, port `5432`, with `?sslmode=require`.
+
+### Backend on Cloud Run
+
+Run once from [Cloud Shell](https://shell.cloud.google.com) (gcloud is already signed in there), with billing enabled on the project:
+
+```bash
+gcloud config set project <PROJECT_ID>
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com secretmanager.googleapis.com
+
+git clone https://github.com/luisbarrientosf/react-node-challenge
+cd react-node-challenge/backend
+
+# 1. Create the tables in Supabase (session pooler URL)
+npm ci
+DATABASE_URL='<SESSION_POOLER_URL>?sslmode=require' npx prisma migrate deploy
+
+# 2. Store the runtime URL as a secret (transaction pooler URL)
+printf '%s' '<TRANSACTION_POOLER_URL>?sslmode=no-verify' | \
+  gcloud secrets create database-url --data-file=-
+PROJECT_NUMBER=$(gcloud projects describe "$(gcloud config get-value project)" --format='value(projectNumber)')
+SA="${PROJECT_NUMBER}-compute@developer.gserviceaccount.com"
+gcloud secrets add-iam-policy-binding database-url \
+  --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor
+gcloud projects add-iam-policy-binding "$(gcloud config get-value project)" \
+  --member="serviceAccount:$SA" --role=roles/run.builder
+
+# 3. Build and deploy
+gcloud run deploy react-node-challenge-api \
+  --source . \
+  --region southamerica-west1 \
+  --allow-unauthenticated \
+  --max-instances 2 \
+  --set-secrets DATABASE_URL=database-url:latest \
+  --set-env-vars FRONTEND_URL=https://react-node-challenge.vercel.app
+```
+
+The command prints the service URL; `<SERVICE_URL>/api/health` should answer `{"status":"ok","database":"up"}`. `FRONTEND_URL` accepts several origins separated by commas (in gcloud, write `--set-env-vars "^@^FRONTEND_URL=https://a.app,https://b.app"`).
+
+To redeploy after changes: `git pull` and run step 3 again. When a change adds a Prisma migration, run step 1 first.
+
+### Frontend on Vercel
+
+In the Vercel project, set `VITE_API_URL=<SERVICE_URL>/api` (Settings > Environment Variables) and redeploy: Vite reads it at build time.

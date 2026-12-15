@@ -12,8 +12,12 @@ async function bootstrap() {
       transform: true,
     }),
   );
+  // FRONTEND_URL accepts a comma-separated list of allowed origins.
   app.enableCors({
-    origin: process.env.FRONTEND_URL ?? 'http://localhost:5173',
+    origin: (process.env.FRONTEND_URL ?? 'http://localhost:5173')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
   });
   await app.listen(process.env.PORT ?? 3000);
 }
