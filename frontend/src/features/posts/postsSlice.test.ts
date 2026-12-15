@@ -65,7 +65,7 @@ describe('postsSlice', () => {
     )
     const filtered = selectFilteredPosts({
       posts,
-      health: { status: 'idle', data: null, error: null },
+      health: { status: 'idle', backend: null, database: null },
     })
     expect(filtered.map((p) => p.id)).toEqual([1])
   })
