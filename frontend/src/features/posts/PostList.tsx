@@ -125,7 +125,7 @@ export function PostList() {
                 <th scope="col" className="px-6 py-2.5 font-medium">
                   Descripción
                 </th>
-                <th scope="col" className="w-36 px-6 py-2.5 text-right font-medium">
+                <th scope="col" className="w-40 px-6 py-2.5 font-medium">
                   Acción
                 </th>
               </tr>
@@ -139,7 +139,7 @@ export function PostList() {
                   <td className="px-6 py-3.5 align-top break-words text-stone-600">
                     {post.description}
                   </td>
-                  <td className="px-4 py-2 text-right align-top">
+                  <td className="px-3.5 py-2 align-top">
                     <DeleteButton
                       post={post}
                       deleting={deletingId === post.id}

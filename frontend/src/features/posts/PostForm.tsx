@@ -59,7 +59,7 @@ export function PostForm() {
         </label>
         <button
           type="submit"
-          className="btn-primary mt-1 w-full sm:mt-0 sm:w-auto"
+          className="btn-accent mt-1 w-full sm:mt-0 sm:w-auto"
           disabled={!canSubmit}
         >
           <Plus className="size-4" aria-hidden="true" />
