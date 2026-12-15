@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useAppDispatch } from '../../app/hooks'
 import { createPost } from './postsSlice'
@@ -30,27 +31,46 @@ export function PostForm() {
   }
 
   return (
-    <>
-      <form className="toolbar" onSubmit={(e) => void handleSubmit(e)}>
-        <input
-          aria-label="Nombre"
-          placeholder="Nombre"
-          maxLength={100}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <input
-          aria-label="Descripción"
-          placeholder="Descripción"
-          maxLength={500}
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <button type="submit" disabled={!canSubmit}>
-          Crear
+    <form
+      className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:p-6"
+      onSubmit={(e) => void handleSubmit(e)}
+    >
+      <h3 className="text-base font-semibold tracking-tight">Nuevo post</h3>
+      <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] sm:items-end">
+        <label className="grid gap-1.5">
+          <span className="text-xs font-medium text-stone-600">Nombre</span>
+          <input
+            className="field"
+            placeholder="Nombre"
+            maxLength={100}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </label>
+        <label className="grid gap-1.5">
+          <span className="text-xs font-medium text-stone-600">Descripción</span>
+          <input
+            className="field"
+            placeholder="Descripción"
+            maxLength={500}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </label>
+        <button
+          type="submit"
+          className="btn-primary mt-1 w-full sm:mt-0 sm:w-auto"
+          disabled={!canSubmit}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {submitting ? 'Creando…' : 'Crear'}
         </button>
-      </form>
-      {error && <p className="status status--error">{error}</p>}
-    </>
+      </div>
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-red-600">
+          {error}
+        </p>
+      )}
+    </form>
   )
 }

@@ -4,7 +4,7 @@ Monorepo with two apps:
 
 | Folder | Stack |
 | --- | --- |
-| [`frontend/`](frontend) | Vite + React 19 + TypeScript + Redux Toolkit |
+| [`frontend/`](frontend) | Vite + React 19 + TypeScript + Redux Toolkit + Tailwind CSS 4 |
 | [`backend/`](backend) | NestJS + Prisma 7 + PostgreSQL |
 
 ## Requirements
@@ -53,6 +53,8 @@ npm run dev
 ```
 
 In development Vite proxies `/api/*` to the backend, so no CORS setup is needed. The home page shows the backend status and the posts view: a name filter (applied locally with Buscar), the posts table with Eliminar, and the form to create a post. The post list is fetched only once per page load.
+
+Styles are Tailwind CSS 4 only (via `@tailwindcss/vite`); the theme tokens and the shared `field` / `btn-*` utilities live in `src/index.css`. The layout is responsive: on phones the posts table becomes a stacked list and the form fields stack.
 
 ## Useful scripts
 
