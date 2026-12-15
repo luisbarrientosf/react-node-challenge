@@ -1,4 +1,9 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  OnModuleDestroy,
+  OnModuleInit,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../generated/prisma/client.js';
@@ -8,16 +13,28 @@ export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
+  private readonly logger = new Logger(PrismaService.name);
+
   constructor(config: ConfigService) {
     super({
       adapter: new PrismaPg({
-        connectionString: config.getOrThrow<string>('DATABASE_URL'),
+        // Trim stray whitespace/newlines (e.g. from a secret created with echo).
+        connectionString: config.getOrThrow<string>('DATABASE_URL').trim(),
       }),
     });
   }
 
   async onModuleInit() {
-    await this.$connect();
+    // Don't crash on boot if the database is unreachable: the API still
+    // starts listening, /api/health reports "database: down" and Prisma
+    // retries on the next query.
+    try {
+      await this.$connect();
+    } catch (error) {
+      this.logger.error(
+        `Could not connect to the database: ${(error as Error).message}`,
+      );
+    }
   }
 
   async onModuleDestroy() {
