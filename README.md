@@ -90,3 +90,7 @@ frontend/
 ```
 
 New features go in `backend/src/<feature>/` (module, controller, service) and `frontend/src/features/<feature>/` (slice + components).
+
+## Claude Code skill
+
+[`.claude/skills/design-taste-frontend`](.claude/skills/design-taste-frontend) is a copy of [taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1 (MIT, upstream commit `952435f`), used as the design reference for the frontend. Claude Code picks it up automatically when working in this repo.
