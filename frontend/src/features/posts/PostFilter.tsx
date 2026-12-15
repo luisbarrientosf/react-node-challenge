@@ -26,8 +26,8 @@ export function PostFilter() {
         />
         <input
           className="field pr-9 pl-9"
-          aria-label="Filtro de nombre"
-          placeholder="Filtro de nombre"
+          aria-label="Filtrar por nombre"
+          placeholder="Filtrar por nombre"
           value={value}
           onChange={(e) => setValue(e.target.value)}
         />
