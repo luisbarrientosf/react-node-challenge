@@ -17,20 +17,13 @@ export function PostsPage() {
 
   return (
     <section className="animate-enter space-y-6 sm:space-y-8">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Posts
-          </h2>
-          <p className="mt-1 text-sm text-stone-500">
-            Crea, busca y elimina posts.
-          </p>
-        </div>
-        {loaded && (
-          <span className="rounded-full bg-stone-200/60 px-2.5 py-1 font-mono text-xs text-stone-600 tabular-nums">
-            {shown === total ? total : `${shown} de ${total}`}
-          </span>
-        )}
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          Posts
+        </h2>
+        <p className="mt-1 text-sm text-stone-500">
+          Crea, busca y elimina posts.
+        </p>
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
@@ -38,6 +31,13 @@ export function PostsPage() {
           <PostFilter />
         </div>
         <PostList />
+        {loaded && (
+          <p className="border-t border-stone-200 bg-stone-50/70 px-4 py-2.5 text-xs text-stone-500 tabular-nums sm:px-6">
+            {shown === total
+              ? `${total} ${total === 1 ? 'post' : 'posts'}`
+              : `${shown} de ${total} posts`}
+          </p>
+        )}
       </div>
 
       <PostForm />
