@@ -1,0 +1,16 @@
+# dependencies
+node_modules
+
+# build
+dist
+
+# env
+.env
+
+# prisma generated client
+src/generated
+
+# misc
+coverage
+*.log
+.DS_Store

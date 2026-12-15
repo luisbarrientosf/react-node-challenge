@@ -1,0 +1,77 @@
+# React + Node challenge
+
+Monorepo with two apps:
+
+| Folder | Stack |
+| --- | --- |
+| [`frontend/`](frontend) | Vite + React 19 + TypeScript + Redux Toolkit |
+| [`backend/`](backend) | NestJS + Prisma 7 + PostgreSQL |
+
+## Requirements
+
+- Node.js 22 or newer and npm
+- PostgreSQL 16 (the easiest way is Docker, see below)
+
+## Getting started
+
+### 1. Database
+
+```bash
+docker compose up -d
+```
+
+This starts PostgreSQL on `localhost:5432` with user `postgres`, password `postgres` and database `react_node_challenge`. If you already have PostgreSQL installed, create that database and adjust `DATABASE_URL` in `backend/.env`.
+
+### 2. Backend (http://localhost:3000/api)
+
+```bash
+cd backend
+cp .env.example .env     # Windows PowerShell: Copy-Item .env.example .env
+npm install              # also runs `prisma generate`
+npm run start:dev
+```
+
+Check it at http://localhost:3000/api/health, which answers `{"status":"ok","database":"up"}` when the database is reachable.
+
+### 3. Frontend (http://localhost:5173)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+In development Vite proxies `/api/*` to the backend, so no CORS setup is needed. The home page shows the backend and database status, loaded through Redux.
+
+## Useful scripts
+
+| Where | Command | What it does |
+| --- | --- | --- |
+| backend | `npm run start:dev` | API with hot reload |
+| backend | `npm run prisma:migrate` | Create and apply a migration after editing `prisma/schema.prisma` |
+| backend | `npm run prisma:studio` | Browse the database |
+| backend | `npm test` / `npm run test:e2e` | Unit tests / e2e tests (e2e needs the database) |
+| frontend | `npm run dev` | Dev server |
+| frontend | `npm run build` | Production build |
+| frontend | `npm test` | Unit tests |
+
+## Project structure
+
+```
+backend/
+  prisma/schema.prisma      # Prisma models
+  prisma.config.ts          # Prisma CLI config (reads DATABASE_URL from .env)
+  src/
+    main.ts                 # bootstrap: /api prefix, CORS
+    app.module.ts
+    prisma/                 # PrismaService (global module)
+    health/                 # GET /api/health
+frontend/
+  src/
+    api/client.ts           # fetch wrapper (VITE_API_URL, defaults to /api)
+    app/store.ts            # Redux store
+    app/hooks.ts            # typed useAppDispatch / useAppSelector
+    features/health/        # example slice + component
+```
+
+New features go in `backend/src/<feature>/` (module, controller, service) and `frontend/src/features/<feature>/` (slice + components).
