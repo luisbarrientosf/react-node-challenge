@@ -3,8 +3,9 @@ import { ArrowUpRight } from 'lucide-react'
 export function Footer() {
   return (
     <footer className="border-t border-stone-200/80">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 py-6 text-xs text-stone-500 sm:flex-row sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-6 text-center text-xs text-stone-500 sm:px-6">
         <span>Desarrollado por Luis Barrientos Fajardo</span>
+        <span aria-hidden="true">-</span>
         <a
           href="https://labfaj.cl"
           target="_blank"
