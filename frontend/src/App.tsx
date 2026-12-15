@@ -17,11 +17,13 @@ function App() {
   const healthy = backend === 'ok' && database === 'ok'
 
   return (
-    <div className="layout">
+    <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className="container">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-10">
         {status !== 'done' ? (
-          <p className="status">Verificando conexión…</p>
+          <p className="py-16 text-center text-sm text-stone-500" role="status">
+            Verificando conexión…
+          </p>
         ) : healthy ? (
           <PostsPage />
         ) : (
